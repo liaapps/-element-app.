@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ELEMENT — Personal wellness</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--gold:#c8a96b;--muted:#aaa;--line:#34302a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e8;font:16px system-ui,-apple-system,sans-serif}
+header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:#0d0d0d}
+.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:11px}h1{font-size:28px;margin:7px 0 3px;letter-spacing:.08em}header p{margin:0;color:var(--muted);font-size:13px}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.welcome{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b1915,#101010);margin-bottom:18px}.welcome h2{margin:0 0 7px;font-size:21px}.welcome p{color:var(--muted);margin:0;font-size:14px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#101010;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:2}
+.tabs button{background:none;border:0;color:#aaa;padding:8px 2px;font-size:12px}.tabs button.active{color:var(--gold)}.symbol{display:block;font-size:19px;margin-bottom:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}.panel h3{margin:0 0 12px;color:var(--gold);font-size:17px}
+label{display:block;color:#c9c2b4;font-size:13px;margin:11px 0 5px}input,select,textarea{width:100%;background:#090909;color:#f5f1e8;border:1px solid #514a3d;border-radius:10px;padding:12px;font:inherit}button.action{background:var(--gold);color:#15120c;border:0;border-radius:10px;padding:12px 16px;font-weight:650;margin-top:12px}
+.muted{color:var(--muted);font-size:13px}.entry{border-top:1px solid var(--line);padding:10px 0}.hidden{display:none}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:var(--gold);font-size:12px;margin:3px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL COMPANION</div><h1>ELEMENT</h1><p>Nutrition · Wellness · Athletic training</p></header>
+<main>
+<section id="home">
+<div class="welcome"><div class="eyebrow">WELCOME</div><h2>Build steady, feel stronger.</h2><p>A calm space to learn about food, wellbeing and movement. Progress without pressure.</p></div>
+<div class="panel"><h3>Your four elements</h3><span class="pill">🔥 Diary · Fire</span><span class="pill">💧 Meals · Water</span><span class="pill">🌿 Wellness · Earth</span><span class="pill">🌬️ Training · Air</span></div>
+<div class="panel"><h3>A gentle reminder</h3><p class="muted">Food is nourishment, movement is for health and enjoyment, and rest is part of training. This app is educational and does not replace medical advice.</p></div>
+</section>
+<section id="diary" class="hidden">
+<div class="panel"><h3>🔥 Food diary</h3>
+<label for="food">Food or drink</label><input id="food" placeholder="e.g. injera, shiro, banana">
+<label for="meal">Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+<label for="amount">Amount / portion</label><input id="amount" placeholder="e.g. 2 pieces, 1 cup, ½ plate">
+<label for="notes">Notes (optional)</label><textarea id="notes" rows="2" placeholder="Anything you'd like to remember"></textarea>
+<button class="action" onclick="addFood()">Save food entry</button><p class="muted">Portion details help make future nutrition estimates more meaningful. No calorie targets or food judgement.</p></div>
+<div class="panel"><h3>Today's entries</h3><div id="entries" class="muted">No entries yet.</div></div>
+</section>
+<section id="meals" class="hidden">
+<div class="panel"><h3>💧 Grocery list</h3><label for="groceries">What do you have at home?</label><textarea id="groceries" rows="4" placeholder="Lentils, onions, tomatoes, rice..."></textarea><button class="action" onclick="saveGroceries()">Save grocery list</button><p id="gstatus" class="muted"></p></div>
+<div class="panel"><h3>Meal planning</h3><p class="muted">Plan flexible meals around your groceries, preferences and local foods. Smart meal generation can be added in a later version.</p><label for="prefs">Food preferences</label><textarea id="prefs" rows="3" placeholder="Fasting-friendly, vegetarian, Ethiopian foods..."></textarea></div>
+</section>
+<section id="wellness" class="hidden">
+<div class="panel"><h3>🌿 Learn about wellness</h3><h4>Energy and food</h4><p class="muted">Food provides energy and nutrients your body uses for everyday activities, growth, repair and recovery.</p><h4>Protein</h4><p class="muted">Protein helps build and repair body tissues. Beans, lentils, peas, eggs and other foods can contribute.</p><h4>Carbohydrates and fats</h4><p class="muted">Carbohydrates are an important energy source. Fats support cells and help the body absorb certain vitamins.</p><h4>Hydration and rest</h4><p class="muted">Water supports normal body functions. Rest and sleep help you recover and learn.</p><p class="muted">Educational information only; this prototype does not provide diagnosis or personalized medical advice.</p></div>
+</section>
+<section id="training" class="hidden">
+<div class="panel"><h3>🌬️ Training library</h3><p class="muted">Choose activities you enjoy. Keep training supervised, learn technique gradually and allow recovery.</p>
+<label><input type="checkbox" class="activity" value="Gym / strength" style="width:auto"> Gym / strength</label>
+<label><input type="checkbox" class="activity" value="Boxing" style="width:auto"> Boxing</label>
+<label><input type="checkbox" class="activity" value="Muay Thai" style="width:auto"> Muay Thai</label>
+<label><input type="checkbox" class="activity" value="Running" style="width:auto"> Running</label>
+<label><input type="checkbox" class="activity" value="Pilates / yoga" style="width:auto"> Pilates / yoga</label>
+<label><input type="checkbox" class="activity" value="Cycling / swimming / dance" style="width:auto"> Cycling / swimming / dance</label>
+<label for="schedule">Your weekly schedule or questions</label><textarea id="schedule" rows="3" placeholder="Which days do you practise? What would you like to learn?"></textarea>
+<button class="action" onclick="saveTraining()">Save my activities</button><p id="tstatus" class="muted"></p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="home" onclick="showTab('home',this)"><span class="symbol">⌂</span>Home</button>
+<button data-tab="diary" onclick="showTab('diary',this)"><span class="symbol">🔥</span>Diary</button>
+<button data-tab="meals" onclick="showTab('meals',this)"><span class="symbol">💧</span>Meals</button>
+<button data-tab="wellness" onclick="showTab('wellness',this)"><span class="symbol">🌿</span>Wellness</button>
+</nav>
+<script>
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function addFood(){let f=document.getElementById('food').value.trim(),a=document.getElementById('amount').value.trim();if(!f||!a){alert('Please enter the food and its portion.');return}let list=JSON.parse(localStorage.getItem('element-foods')||'[]');list.push({food:f,amount:a,meal:document.getElementById('meal').value,date:new Date().toLocaleDateString()});localStorage.setItem('element-foods',JSON.stringify(list));document.getElementById('food').value='';document.getElementById('amount').value='';renderEntries();}
+function renderEntries(){let list=JSON.parse(localStorage.getItem('element-foods')||'[]').filter(x=>x.date===new Date().toLocaleDateString());document.getElementById('entries').innerHTML=list.length?list.map(x=>`<div class="entry"><b>${escapeHtml(x.food)}</b> · ${escapeHtml(x.amount)}<br><span class="muted">${escapeHtml(x.meal)}</span></div>`).join(''):'No entries yet.'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveGroceries(){localStorage.setItem('element-groceries',document.getElementById('groceries').value);document.getElementById('gstatus').textContent='Grocery list saved on this device.'}
+function saveTraining(){let a=[...document.querySelectorAll('.activity:checked')].map(x=>x.value);localStorage.setItem('element-activities',JSON.stringify(a));localStorage.setItem('element-schedule',document.getElementById('schedule').value);document.getElementById('tstatus').textContent='Activities saved on this device.'}
+renderEntries();document.getElementById('groceries').value=localStorage.getItem('element-groceries')||'';
+let acts=JSON.parse(localStorage.getItem('element-activities')||'[]');document.querySelectorAll('.activity').forEach(x=>x.checked=acts.includes(x.value));document.getElementById('schedule').value=localStorage.getItem('element-schedule')||'';
+</script>
+</body></html>
